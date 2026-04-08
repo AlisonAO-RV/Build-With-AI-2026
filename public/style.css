@@ -1,0 +1,60 @@
+/* Estilo rústico intencionalmente simples para o Workshop! */
+body {
+    font-family: sans-serif;
+    margin: 20px;
+    background-color: #fefefe;
+    color: #333;
+}
+
+h1, h2 {
+    color: #444;
+}
+
+.header {
+    border-bottom: 2px solid black;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.form-section, .list-section {
+    border: 1px solid #ccc;
+    padding: 15px;
+    background-color: #f9f9f9;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: #ececec;
+}
+
+button {
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+input {
+    padding: 5px;
+    width: 250px;
+}
+
+.error {
+    color: red;
+}

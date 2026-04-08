@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Painel de Clientes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="header">
+        <h1 id="welcomeUser">Painel do Usuário</h1>
+        <button id="logoutBtn">Sair</button>
+    </div>
+
+    <div class="container">
+        <div class="form-section">
+            <h2>Adicionar Novo Cliente</h2>
+            <form id="addClientForm">
+                <label>Nome do Cliente:</label><br>
+                <input type="text" name="nome" required><br><br>
+                
+                <label>Telefone:</label><br>
+                <input type="text" name="telefone"><br><br>
+
+                <label>E-mail:</label><br>
+                <input type="email" name="email"><br><br>
+
+                <button type="submit">Adicionar Cliente</button>
+            </form>
+            <p id="addClientMsg" style="color: green;"></p>
+        </div>
+
+        <div class="list-section">
+            <h2>Meus Clientes</h2>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Buscar por nome...">
+                <button id="searchBtn">Buscar</button>
+            </div>
+            
+            <br>
+            <table border="1" id="clientsTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>Telefone</th>
+                        <th>E-mail</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Os clientes serão inseridos aqui via JS -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
