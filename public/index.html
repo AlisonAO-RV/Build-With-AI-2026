@@ -2,36 +2,62 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sistema de Gestão - Login</title>
+    <!-- CSS Estilos -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Bem-vindo ao Sistema</h1>
-    <div class="container">
+    
+    <div class="glass-panel login-wrapper">
+        <!-- Seção de Cadastro (Esquerda) -->
         <div class="form-section">
-            <h2>Fazer Login</h2>
+            <h2>Criar Conta</h2>
+            <form id="registerForm">
+                <div class="input-group">
+                    <i class="material-icons">person_add</i>
+                    <!-- Notar placeholder em branco requerido pro label flutuante com :placeholder-shown -->
+                    <input type="text" name="username" placeholder=" " required>
+                    <label>Novo Usuário</label>
+                </div>
+                
+                <div class="input-group">
+                    <i class="material-icons">lock_outline</i>
+                    <input type="password" name="password" placeholder=" " required>
+                    <label>Nova Senha</label>
+                </div>
+
+                <button type="submit" class="btn-secondary">Registrar</button>
+            </form>
+            <p id="registerMsg" style="color: var(--primary-color);"></p>
+        </div>
+
+        <!-- Linha divisória simulada em vidro -->
+        <div class="divider"></div>
+
+        <!-- Seção de Login (Direita) -->
+        <div class="form-section">
+            <h2>FAÇA LOGIN</h2>
             <form id="loginForm">
-                <label>Usuário:</label><br>
-                <input type="text" name="username" required><br><br>
-                <label>Senha:</label><br>
-                <input type="password" name="password" required><br><br>
-                <button type="submit">Entrar</button>
+                <div class="input-group">
+                    <i class="material-icons">person_outline</i>
+                    <input type="text" name="username" placeholder=" " required>
+                    <label>USUÁRIO</label>
+                </div>
+                
+                <div class="input-group">
+                    <i class="material-icons">lock</i>
+                    <input type="password" name="password" placeholder=" " required>
+                    <label>SENHA</label>
+                </div>
+                
+                <button type="submit" class="btn-primary">Entrar</button>
             </form>
             <p id="loginError" class="error"></p>
         </div>
-
-        <div class="form-section">
-            <h2>Cadastrar-se</h2>
-            <form id="registerForm">
-                <label>Usuário:</label><br>
-                <input type="text" name="username" required><br><br>
-                <label>Senha:</label><br>
-                <input type="password" name="password" required><br><br>
-                <button type="submit">Registrar</button>
-            </form>
-            <p id="registerMsg"></p>
-        </div>
     </div>
+
+    <!-- Script Original Intacto -->
     <script src="app.js"></script>
 </body>
 </html>

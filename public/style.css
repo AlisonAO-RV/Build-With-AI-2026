@@ -1,60 +1,300 @@
-/* Estilo rústico intencionalmente simples para o Workshop! */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
+/* Variáveis de Cores e Estilos */
+:root {
+    --glass-bg: rgba(255, 255, 255, 0.15);
+    --glass-border: rgba(255, 255, 255, 0.3);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    --primary-color: #2c2f48;
+    --primary-light: #52567a;
+    --text-main: #333;
+    --text-light: #666;
+    --accent: #E364A3; /* Tom rosa base */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
 body {
-    font-family: sans-serif;
-    margin: 20px;
-    background-color: #fefefe;
-    color: #333;
-}
-
-h1, h2 {
-    color: #444;
-}
-
-.header {
-    border-bottom: 2px solid black;
-    padding-bottom: 10px;
-    margin-bottom: 20px;
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
+    color: var(--text-main);
+    background-color: #e2d1f0;
+    /* Fundo complexo de orbes */
+    background-image: 
+        radial-gradient(circle at 15% 50%, rgba(228, 203, 107, 0.8) 0%, transparent 50%),
+        radial-gradient(circle at 85% 30%, rgba(203, 41, 143, 0.8) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(85, 41, 203, 0.7) 0%, transparent 50%),
+        radial-gradient(circle at 20% 90%, rgba(41, 198, 169, 0.6) 0%, transparent 50%);
+    background-attachment: fixed;
+    background-size: cover;
+    padding: 20px;
 }
 
-.container {
+/* Para o dashboard não ficar totalmente centralizado */
+body.dashboard-body {
+    align-items: flex-start;
+    padding-top: 40px;
+}
+
+h1, h2, h3 {
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+h1 {
+    font-size: 2rem;
+    text-align: center;
+}
+
+h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+/* Glass Panels */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow: var(--glass-shadow);
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-wrapper {
+    display: flex;
+    gap: 30px;
+    max-width: 900px;
+    width: 100%;
+}
+
+.form-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Separador Visual entre lado esquerdo e direito no painel de login */
+.divider {
+    width: 1px;
+    background: rgba(255, 255, 255, 0.5);
+    margin: 20px 0;
+}
+
+/* Material Design Forms */
+.input-group {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.input-group i {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-light);
+    font-size: 20px;
+    z-index: 10;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 10px 12px 40px;
+    font-size: 1rem;
+    font-family: inherit;
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+    background: rgba(255, 255, 255, 0.7);
+    border-color: var(--primary-light);
+    box-shadow: 0 0 8px rgba(82, 86, 122, 0.2);
+}
+
+.input-group label {
+    position: absolute;
+    left: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-light);
+    pointer-events: none;
+    transition: 0.3s ease all;
+}
+
+/* Floating label effect */
+.input-group input:focus ~ label,
+.input-group input:valid ~ label,
+.input-group input:not(:placeholder-shown) ~ label {
+    top: -10px;
+    left: 15px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--primary-color);
+    background: rgba(255, 255, 255, 0.8);
+    padding: 2px 8px;
+    border-radius: 10px;
+}
+
+/* Material Buttons */
+button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 50px; /* Estilo pílula do botão de Entrar */
+    border: none;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 15px rgba(44, 47, 72, 0.4);
+}
+
+.btn-primary:hover {
+    background: var(--primary-light);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(44, 47, 72, 0.5);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.4);
+    color: var(--primary-color);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.7);
+    transform: translateY(-2px);
+}
+
+/* Dashboard Styles */
+.dashboard-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
     display: flex;
     flex-direction: column;
     gap: 30px;
 }
 
-.form-section, .list-section {
-    border: 1px solid #ccc;
-    padding: 15px;
-    background-color: #f9f9f9;
+.header-glass {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    margin-bottom: 10px;
 }
 
-table {
+.header-glass h1 {
+    margin: 0;
+}
+
+.header-glass button {
+    width: auto;
+    padding: 8px 24px;
+}
+
+.main-content {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 30px;
+}
+
+@media (max-width: 900px) {
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+    .login-wrapper {
+        flex-direction: column;
+    }
+    .divider {
+        width: 100%;
+        height: 1px;
+    }
+}
+
+/* Tabelas e Listas */
+.search-box {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.search-box button {
+    width: auto;
+    padding: 0 20px;
+}
+
+.glass-table {
     width: 100%;
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0 10px;
 }
 
-th, td {
-    padding: 8px;
+.glass-table thead th {
     text-align: left;
+    padding: 15px;
+    color: var(--primary-light);
+    font-weight: 600;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.3);
 }
 
-th {
-    background-color: #ececec;
+.glass-table tbody tr {
+    background: rgba(255, 255, 255, 0.2);
+    transition: background 0.3s;
 }
 
-button {
-    padding: 5px 10px;
-    cursor: pointer;
+.glass-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.4);
 }
 
-input {
-    padding: 5px;
-    width: 250px;
+.glass-table td {
+    padding: 15px;
 }
 
+.glass-table td:first-child {
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+}
+
+.glass-table td:last-child {
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+/* Utilitários */
 .error {
-    color: red;
+    color: #d32f2f;
+    font-size: 0.9rem;
+    margin-top: 10px;
+    text-align: center;
+}
+
+p[id$="Msg"] {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 500;
 }

@@ -2,56 +2,91 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Painel de Clientes</title>
+    <!-- Estilo Compartilhado -->
     <link rel="stylesheet" href="style.css">
+    <script>
+        // Adiciona classe na tag body específica do dashboard para layout não ficar no meio
+        document.addEventListener("DOMContentLoaded", function () {
+            document.body.classList.add("dashboard-body");
+        });
+    </script>
 </head>
 <body>
-    <div class="header">
-        <h1 id="welcomeUser">Painel do Usuário</h1>
-        <button id="logoutBtn">Sair</button>
-    </div>
 
-    <div class="container">
-        <div class="form-section">
-            <h2>Adicionar Novo Cliente</h2>
-            <form id="addClientForm">
-                <label>Nome do Cliente:</label><br>
-                <input type="text" name="nome" required><br><br>
-                
-                <label>Telefone:</label><br>
-                <input type="text" name="telefone"><br><br>
-
-                <label>E-mail:</label><br>
-                <input type="email" name="email"><br><br>
-
-                <button type="submit">Adicionar Cliente</button>
-            </form>
-            <p id="addClientMsg" style="color: green;"></p>
-        </div>
-
-        <div class="list-section">
-            <h2>Meus Clientes</h2>
-            <div class="search-box">
-                <input type="text" id="searchInput" placeholder="Buscar por nome...">
-                <button id="searchBtn">Buscar</button>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <div class="glass-panel header-glass">
+            <div>
+                <h1 id="welcomeUser" style="margin-bottom: 0;">Painel do Usuário</h1>
             </div>
-            
-            <br>
-            <table border="1" id="clientsTable">
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Nome</th>
-                        <th>Telefone</th>
-                        <th>E-mail</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <!-- Os clientes serão inseridos aqui via JS -->
-                </tbody>
-            </table>
+            <div>
+                <button id="logoutBtn" class="btn-secondary">
+                    <i class="material-icons" style="vertical-align: middle; margin-right: 5px;">exit_to_app</i> Sair
+                </button>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <!-- Sidebar: Adicionar Cliente -->
+            <div class="glass-panel" style="align-self: start;">
+                <h2>Novo Cliente</h2>
+                <form id="addClientForm">
+                    <div class="input-group">
+                        <i class="material-icons">person</i>
+                        <input type="text" name="nome" placeholder=" " required>
+                        <label>Nome do Cliente</label>
+                    </div>
+                    
+                    <div class="input-group">
+                        <i class="material-icons">phone</i>
+                        <input type="text" name="telefone" placeholder=" ">
+                        <label>Telefone</label>
+                    </div>
+
+                    <div class="input-group">
+                        <i class="material-icons">email</i>
+                        <input type="email" name="email" placeholder=" ">
+                        <label>E-mail</label>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Adicionar Cliente</button>
+                </form>
+                <p id="addClientMsg" style="color: green; text-shadow: 0 1px 2px rgba(255,255,255,0.8);"></p>
+            </div>
+
+            <!-- Content: Lista de Clientes -->
+            <div class="glass-panel">
+                <h2>Meus Clientes</h2>
+                
+                <div class="search-box">
+                    <div class="input-group" style="margin-bottom: 0; flex: 1;">
+                        <i class="material-icons">search</i>
+                        <input type="text" id="searchInput" placeholder=" ">
+                        <label>Buscar por nome...</label>
+                    </div>
+                    <button id="searchBtn" class="btn-primary">Buscar</button>
+                </div>
+                
+                <table class="glass-table" id="clientsTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>Telefone</th>
+                            <th>E-mail</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Os clientes serão inseridos aqui via JS -->
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
+
+    <!-- Script Original Intacto -->
     <script src="app.js"></script>
 </body>
 </html>
